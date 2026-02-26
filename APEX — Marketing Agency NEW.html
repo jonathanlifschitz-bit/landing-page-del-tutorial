@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<!-- saved from url=(0056)file:///Users/jonathanlifschitz/apex-agency-landing.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APEX — Marketing Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./APEX — Marketing Agency NEW_files/css2" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #0C0B08;
+      --bg2:         #141210;
+      --bg3:         #1E1B16;
+      --cream:       #EDE8DC;
+      --cream-dim:   #7A7163;
+      --cream-faint: #38332A;
+      --gold:        #C9A227;
+      --gold-lt:     #E8BF4D;
+      --gold-dim:    rgba(201,162,39,0.10);
+      --gold-br:     rgba(201,162,39,0.20);
+      --green:       #5CB87A;
+      --border:      rgba(237,232,220,0.07);
+      --border-gold: rgba(201,162,39,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Syne', sans-serif;
+      background: var(--bg);
+      color: var(--cream);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── NOISE TEXTURE ── */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 9997; pointer-events: none;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+    }
+
+    /* ── CURSOR ── */
+    .cursor {
+      position: fixed; z-index: 9999;
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-ring {
+      position: fixed; z-index: 9998;
+      width: 30px; height: 30px;
+      border: 1px solid rgba(201,162,39,0.6);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: width 0.35s cubic-bezier(0.16,1,0.3,1),
+                  height 0.35s cubic-bezier(0.16,1,0.3,1),
+                  border-color 0.35s;
+    }
+    body.cursor-hover .cursor-ring {
+      width: 56px; height: 56px;
+      border-color: var(--gold);
+    }
+
+    /* ── CONTAINER ── */
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 52px; }
+
+    /* ── LABEL ── */
+    .label {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold);
+      display: inline-flex; align-items: center; gap: 12px;
+    }
+    .label::before {
+      content: ''; display: block;
+      width: 24px; height: 1px; background: var(--gold);
+    }
+
+    /* ══════════════════════════════
+       NAV
+    ══════════════════════════════ */
+    nav {
+      position: fixed; inset: 0 0 auto; z-index: 500;
+      padding: 24px 0;
+    }
+    nav.scrolled {
+      background: rgba(12,11,8,0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--cream); text-decoration: none;
+    }
+    .logo em { color: var(--gold); font-style: normal; }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--cream-dim);
+      text-decoration: none; transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--cream); }
+    .btn-nav {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--bg);
+      background: var(--gold); padding: 11px 26px;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+      text-decoration: none; transition: background 0.25s, transform 0.2s;
+    }
+    .btn-nav:hover { background: var(--gold-lt); transform: translateY(-1px); }
+
+    /* ══════════════════════════════
+       HERO
+    ══════════════════════════════ */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center;
+      padding-top: 100px; overflow: hidden;
+    }
+    .hero-watermark {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: min(28vw, 320px); font-weight: 700;
+      letter-spacing: -0.03em; text-transform: uppercase;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(201,162,39,0.055);
+      pointer-events: none; user-select: none; white-space: nowrap;
+    }
+    .hero-glow {
+      position: absolute; top: 5%; right: 5%;
+      width: 600px; height: 600px;
+      background: radial-gradient(ellipse, rgba(201,162,39,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-glow-2 {
+      position: absolute; bottom: -10%; left: -5%;
+      width: 500px; height: 400px;
+      background: radial-gradient(ellipse, rgba(201,162,39,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-vert {
+      position: absolute; left: 52px; top: 50%;
+      transform: translateY(-50%) rotate(-90deg);
+      transform-origin: 0 50%;
+      font-family: 'Space Mono', monospace;
+      font-size: 8px; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--cream-faint);
+      white-space: nowrap; pointer-events: none;
+    }
+    .hero .container {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1.1fr;
+      gap: 80px; align-items: center;
+      padding-left: 108px;
+    }
+    .hero-label { margin-bottom: 32px; }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(72px, 8vw, 122px);
+      font-weight: 700; line-height: 0.93;
+      letter-spacing: -0.03em; margin-bottom: 36px;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero h1 .stroke {
+      -webkit-text-stroke: 1.5px var(--cream);
+      color: transparent;
+    }
+    .hero-desc {
+      font-size: 15px; line-height: 1.8; color: var(--cream-dim);
+      max-width: 400px; margin-bottom: 48px;
+    }
+    .hero-actions { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      position: relative; overflow: hidden;
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: 'Syne', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--bg);
+      background: var(--gold); padding: 16px 36px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      text-decoration: none; transition: transform 0.3s;
+    }
+    .btn-primary::after {
+      content: ''; position: absolute; inset: 0;
+      background: var(--gold-lt); opacity: 0; transition: opacity 0.3s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-primary:hover::after { opacity: 1; }
+    .btn-primary > * { position: relative; z-index: 1; }
+    .btn-primary svg { transition: transform 0.25s; }
+    .btn-primary:hover svg { transform: translateX(4px); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--cream-dim);
+      text-decoration: none;
+      border-bottom: 1px solid var(--cream-faint); padding-bottom: 2px;
+      transition: color 0.25s, border-color 0.25s;
+    }
+    .btn-outline:hover { color: var(--cream); border-color: var(--cream); }
+
+    /* Dashboard Card */
+    .hero-visual { position: relative; }
+    .dash-wrap { position: relative; padding-top: 20px; padding-right: 20px; }
+    .dash-roi {
+      position: absolute; top: 0; right: 0; z-index: 2;
+      background: var(--gold); padding: 16px 22px;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+      box-shadow: 0 16px 48px rgba(201,162,39,0.4);
+    }
+    .dash-roi .rv {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px; font-weight: 700; color: var(--bg); line-height: 1;
+    }
+    .dash-roi .rl {
+      font-family: 'Space Mono', monospace;
+      font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(12,11,8,0.6);
+    }
+    .dash-card {
+      background: var(--bg2);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 48px 100px rgba(0,0,0,0.65), inset 0 1px 0 rgba(201,162,39,0.08);
+    }
+    .dash-bar {
+      background: var(--bg3); padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .dash-bar-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 8px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .dash-live {
+      display: flex; align-items: center; gap: 6px;
+      font-family: 'Space Mono', monospace; font-size: 8px; color: var(--green);
+    }
+    .dash-live::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--green);
+      animation: livepulse 2s infinite;
+    }
+    @keyframes livepulse {
+      0%,100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .dash-body { padding: 22px; }
+    .kpi-pair {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px; margin-bottom: 16px;
+    }
+    .kpi-tile {
+      background: var(--bg); border: 1px solid var(--border);
+      padding: 16px; position: relative; overflow: hidden;
+    }
+    .kpi-tile::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    .kt-lbl {
+      font-family: 'Space Mono', monospace;
+      font-size: 7px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--cream-dim); margin-bottom: 8px;
+    }
+    .kt-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px; font-weight: 700;
+      color: var(--cream); letter-spacing: -0.02em; line-height: 1;
+    }
+    .kt-delta {
+      font-family: 'Space Mono', monospace;
+      font-size: 8px; color: var(--green); margin-top: 6px;
+    }
+    .chart-block {
+      background: var(--bg); border: 1px solid var(--border); padding: 16px;
+    }
+    .chart-hd {
+      display: flex; justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .chart-hd span {
+      font-family: 'Space Mono', monospace;
+      font-size: 7px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--cream-dim);
+    }
+    .chart-hd .period { color: var(--gold); }
+    .bars-wrap {
+      display: flex; align-items: flex-end; gap: 5px; height: 68px;
+    }
+    .bc {
+      flex: 1; background: var(--bg3); border-radius: 1px 1px 0 0;
+      position: relative; overflow: hidden;
+    }
+    .bc-fill {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, var(--gold), rgba(201,162,39,0.35));
+      border-radius: 1px 1px 0 0;
+      transform: scaleY(0); transform-origin: bottom;
+      animation: barGrow 1s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    }
+    @keyframes barGrow { to { transform: scaleY(1); } }
+
+    /* ══════════════════════════════
+       MARQUEE
+    ══════════════════════════════ */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+    .marquee-track {
+      display: flex; gap: 56px; align-items: center;
+      white-space: nowrap; width: max-content;
+      animation: marqScroll 28s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marqScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .mq-item {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; font-style: italic; font-weight: 400;
+      color: var(--cream-faint); cursor: default;
+      transition: color 0.3s;
+    }
+    .mq-item:hover { color: var(--cream-dim); }
+    .mq-sep {
+      font-family: 'Space Mono', monospace;
+      font-size: 8px; color: var(--gold); letter-spacing: 0.2em;
+    }
+
+    /* ══════════════════════════════
+       STATS
+    ══════════════════════════════ */
+    .stats-section { padding: 120px 0; }
+    .stats-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 64px; padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-head h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 5vw, 80px); font-weight: 600;
+      letter-spacing: -0.03em; line-height: 1;
+    }
+    .stats-head p {
+      max-width: 300px; font-size: 14px; line-height: 1.75;
+      color: var(--cream-dim); text-align: right;
+    }
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .stat-col {
+      padding: 48px 40px 48px 0;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+    .stat-col:last-child { border-right: none; padding-right: 0; }
+    .stat-col + .stat-col { padding-left: 40px; }
+    .stat-col::after {
+      content: ''; position: absolute;
+      top: 0; left: 0; width: 2px; height: 48px;
+      background: var(--gold);
+    }
+    .stat-col:first-child::after { display: none; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 5.5vw, 84px); font-weight: 700;
+      letter-spacing: -0.04em; line-height: 1;
+      display: block; margin-bottom: 14px;
+    }
+    .stat-gold { color: var(--gold); }
+    .stat-desc { font-size: 13px; color: var(--cream-dim); line-height: 1.6; }
+
+    /* ══════════════════════════════
+       SECTION HEADER (SHARED)
+    ══════════════════════════════ */
+    .sec-hed {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: end;
+      margin-bottom: 72px; padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-hed h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 5vw, 80px); font-weight: 600;
+      letter-spacing: -0.03em; line-height: 1;
+    }
+    .sec-hed p {
+      font-size: 15px; color: var(--cream-dim); line-height: 1.75;
+    }
+    .sec-hed .label { margin-bottom: 20px; }
+
+    /* ══════════════════════════════
+       SERVICES
+    ══════════════════════════════ */
+    .services-section { padding: 120px 0; }
+    .svc-list { list-style: none; }
+    .svc-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 220px 48px;
+      gap: 40px; align-items: center;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+      position: relative; cursor: default;
+      transition: padding-left 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    .svc-row::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--bg2); opacity: 0;
+      transition: opacity 0.35s; pointer-events: none;
+    }
+    .svc-row:hover { padding-left: 24px; }
+    .svc-row:hover::before { opacity: 1; }
+    .svc-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 44px; font-weight: 300; font-style: italic;
+      color: var(--cream-faint); line-height: 1;
+      position: relative; z-index: 1;
+      transition: color 0.35s;
+    }
+    .svc-row:hover .svc-num { color: var(--gold); }
+    .svc-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 600; letter-spacing: -0.02em;
+      position: relative; z-index: 1;
+    }
+    .svc-desc {
+      font-size: 13px; color: var(--cream-dim); line-height: 1.65;
+      position: relative; z-index: 1;
+    }
+    .svc-arrow {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--cream-dim); position: relative; z-index: 1;
+      transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.35s;
+    }
+    .svc-row:hover .svc-arrow {
+      background: var(--gold); border-color: var(--gold);
+      color: var(--bg); transform: rotate(45deg);
+    }
+
+    /* ══════════════════════════════
+       CASE STUDIES
+    ══════════════════════════════ */
+    .cases-section { padding: 120px 0; }
+    .cases-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+    }
+    .case-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      overflow: hidden; position: relative;
+      transition: border-color 0.35s;
+    }
+    .case-card:hover { border-color: var(--border-gold); }
+    .case-card.featured {
+      grid-column: span 2;
+      display: grid; grid-template-columns: 1fr 1fr;
+    }
+    .case-visual {
+      min-height: 260px; position: relative;
+      overflow: hidden; background: var(--bg3);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .case-card.featured .case-visual { min-height: 100%; }
+    .case-bg-word {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 130px; font-weight: 700; font-style: italic;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(201,162,39,0.09);
+      letter-spacing: -0.05em; user-select: none;
+      transition: transform 0.6s ease, -webkit-text-stroke 0.35s;
+    }
+    .case-card:hover .case-bg-word {
+      transform: scale(1.06);
+      -webkit-text-stroke: 1px rgba(201,162,39,0.2);
+    }
+    .case-chip {
+      position: absolute; bottom: 20px; left: 20px;
+      font-family: 'Space Mono', monospace;
+      font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--bg); background: var(--gold); padding: 5px 12px;
+    }
+    .case-body { padding: 40px; }
+    .case-card.featured .case-body {
+      padding: 60px; display: flex;
+      flex-direction: column; justify-content: center;
+    }
+    .case-industry {
+      font-family: 'Space Mono', monospace;
+      font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--cream-dim); margin-bottom: 14px;
+    }
+    .case-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px; font-weight: 600; letter-spacing: -0.02em;
+      line-height: 1.2; margin-bottom: 16px;
+    }
+    .case-card.featured .case-title { font-size: 40px; }
+    .case-text {
+      font-size: 14px; color: var(--cream-dim);
+      line-height: 1.7; margin-bottom: 32px;
+    }
+    .case-metrics { display: flex; gap: 32px; flex-wrap: wrap; }
+    .cm-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px; font-weight: 700; color: var(--gold);
+      letter-spacing: -0.03em; line-height: 1;
+    }
+    .case-card.featured .cm-val { font-size: 44px; }
+    .cm-lbl {
+      font-family: 'Space Mono', monospace;
+      font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--cream-dim); margin-top: 5px;
+    }
+
+    /* ══════════════════════════════
+       PROCESS
+    ══════════════════════════════ */
+    .process-section { padding: 120px 0; }
+    .process-track {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 0; position: relative;
+    }
+    .process-track::before {
+      content: ''; position: absolute;
+      top: 31px; left: 0; right: 0; height: 1px;
+      background: var(--border-gold); z-index: 0;
+    }
+    .proc-step { padding-right: 32px; }
+    .proc-node {
+      width: 62px; height: 62px;
+      border: 1px solid var(--border-gold); background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 32px; position: relative; z-index: 1;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .proc-step:hover .proc-node {
+      background: var(--gold-dim); border-color: var(--gold);
+    }
+    .proc-node span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 700; color: var(--gold);
+    }
+    .proc-step h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px; font-weight: 600; margin-bottom: 12px;
+    }
+    .proc-step p { font-size: 13px; color: var(--cream-dim); line-height: 1.65; }
+
+    /* ══════════════════════════════
+       TESTIMONIALS
+    ══════════════════════════════ */
+    .testimonials-section { padding: 120px 0; }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; margin-top: 72px;
+    }
+    .testi-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      padding: 48px 40px; position: relative; overflow: hidden;
+      transition: border-color 0.35s;
+    }
+    .testi-card:hover { border-color: var(--border-gold); }
+    .testi-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 130px; font-weight: 700; line-height: 0.6;
+      color: var(--gold); opacity: 0.12;
+      position: absolute; top: 22px; left: 26px;
+      pointer-events: none; user-select: none;
+    }
+    .testi-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px; font-style: italic; line-height: 1.65;
+      color: var(--cream); margin-bottom: 36px;
+      position: relative; padding-top: 52px;
+    }
+    .testi-divider { width: 36px; height: 1px; background: var(--gold); margin-bottom: 20px; }
+    .testi-name {
+      font-size: 14px; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 4px;
+    }
+    .testi-role {
+      font-family: 'Space Mono', monospace;
+      font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--cream-dim);
+    }
+
+    /* ══════════════════════════════
+       CLIENTS
+    ══════════════════════════════ */
+    .clients-section { padding: 100px 0; }
+    .clients-grid {
+      display: grid; grid-template-columns: repeat(6, 1fr);
+      margin-top: 64px;
+    }
+    .client-cell {
+      border: 1px solid var(--border);
+      padding: 30px 20px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: default; position: relative; overflow: hidden;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .client-cell:hover { background: var(--bg2); border-color: var(--border-gold); }
+    .client-cell span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--cream-faint);
+      transition: color 0.3s;
+    }
+    .client-cell:hover span { color: var(--cream-dim); }
+
+    /* ══════════════════════════════
+       CTA
+    ══════════════════════════════ */
+    .cta-section { padding: 140px 0; overflow: hidden; }
+    .cta-wrap {
+      position: relative; border: 1px solid var(--border);
+      padding: 110px 80px; background: var(--bg2);
+      text-align: center; overflow: hidden;
+    }
+    .cta-bg-word {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: min(22vw, 240px); font-weight: 700;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(201,162,39,0.04);
+      pointer-events: none; user-select: none; letter-spacing: -0.04em;
+    }
+    .cta-glow {
+      position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+      width: 700px; height: 400px;
+      background: radial-gradient(ellipse, rgba(201,162,39,0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-wrap .label { margin-bottom: 32px; justify-content: center; }
+    .cta-wrap h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(56px, 7vw, 108px); font-weight: 700;
+      letter-spacing: -0.04em; line-height: 0.92;
+      margin-bottom: 28px; position: relative; z-index: 1;
+    }
+    .cta-wrap h2 em { font-style: italic; color: var(--gold); }
+    .cta-wrap p {
+      font-size: 16px; color: var(--cream-dim); max-width: 460px;
+      margin: 0 auto 52px; line-height: 1.75;
+      position: relative; z-index: 1;
+    }
+    .cta-btns {
+      display: flex; gap: 20px; justify-content: center;
+      flex-wrap: wrap; position: relative; z-index: 1;
+    }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 72px 0 40px;
+    }
+    .foot-grid {
+      display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr;
+      gap: 80px; margin-bottom: 72px;
+    }
+    .foot-brand .logo { font-size: 28px; display: block; margin-bottom: 18px; text-decoration: none; }
+    .foot-brand p { font-size: 13px; color: var(--cream-dim); line-height: 1.75; max-width: 260px; }
+    .foot-col h5 {
+      font-family: 'Space Mono', monospace;
+      font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--cream-dim); margin-bottom: 22px;
+    }
+    .foot-col ul { list-style: none; }
+    .foot-col li { margin-bottom: 12px; }
+    .foot-col a {
+      font-size: 13px; color: var(--cream-faint);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .foot-col a:hover { color: var(--cream); }
+    .foot-bottom {
+      border-top: 1px solid var(--border); padding-top: 28px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .foot-bottom p {
+      font-family: 'Space Mono', monospace;
+      font-size: 8px; letter-spacing: 0.12em; color: var(--cream-faint);
+    }
+    .socials { display: flex; gap: 10px; }
+    .soc {
+      width: 36px; height: 36px; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Mono', monospace; font-size: 9px;
+      color: var(--cream-faint); text-decoration: none;
+      transition: border-color 0.25s, color 0.25s, background 0.25s;
+    }
+    .soc:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+
+    /* ══════════════════════════════
+       ANIMATIONS
+    ══════════════════════════════ */
+    .reveal {
+      opacity: 0; transform: translateY(36px);
+      transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.85s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 1100px) {
+      .hero .container { padding-left: 52px; }
+      .hero-vert { display: none; }
+      .svc-row { grid-template-columns: 64px 1fr; gap: 20px; }
+      .svc-desc, .svc-arrow { display: none; }
+      .foot-grid { grid-template-columns: 1fr 1fr; gap: 48px; }
+    }
+    @media (max-width: 900px) {
+      .hero .container { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .stat-col { border-right: none; border-bottom: 1px solid var(--border); padding: 36px 0; }
+      .stat-col + .stat-col { padding-left: 0; }
+      .stat-col::after { top: 0; left: 0; width: 40px; height: 2px; }
+      .sec-hed { grid-template-columns: 1fr; gap: 16px; }
+      .cases-grid { grid-template-columns: 1fr; }
+      .case-card.featured { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .clients-grid { grid-template-columns: repeat(3, 1fr); }
+      .process-track { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .process-track::before { display: none; }
+      .cta-wrap { padding: 60px 32px; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 20px; }
+      .nav-links { display: none; }
+      .clients-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-track { grid-template-columns: 1fr; }
+      .stats-head { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .stats-head p { text-align: left; max-width: none; }
+      .foot-grid { grid-template-columns: 1fr; gap: 40px; }
+      .cursor, .cursor-ring { display: none; }
+      body { cursor: auto; }
+    }
+  </style>
+</head>
+<body class="">
+
+<div class="cursor" id="cur" style="left: 723px; top: 363px;"></div>
+<div class="cursor-ring" id="cur-ring" style="left: 675.735px; top: 294.053px;"></div>
+
+<!-- ── NAV ── -->
+<nav id="nav" class="">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#" class="logo">APEX<em>.</em></a>
+      <ul class="nav-links">
+        <li><a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#servicios">Servicios</a></li>
+        <li><a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#resultados">Resultados</a></li>
+        <li><a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#proceso">Proceso</a></li>
+        <li><a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#clientes">Clientes</a></li>
+      </ul>
+      <a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#contacto" class="btn-nav">
+        Agendar llamada
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-watermark">APEX</div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+  <span class="hero-vert">Agencia de Marketing Premium — Buenos Aires · Madrid · Miami</span>
+
+  <div class="container">
+    <div class="hero-left">
+      <div class="label hero-label">Agencia de Marketing Premium</div>
+      <h1>
+        Resultados<br>
+        que <em>hablan</em><br>
+        <span class="stroke">por sí solos</span>
+      </h1>
+      <p class="hero-desc">
+        Convertimos marcas ambiciosas en líderes de mercado. Estrategia,
+        creatividad y performance en una sola agencia que vive y muere por los números.
+      </p>
+      <div class="hero-actions">
+        <a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#contacto" class="btn-primary">
+          <span>Comenzar ahora</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+        <a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#resultados" class="btn-outline">
+          Ver casos de éxito
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="dash-wrap">
+        <div class="dash-roi">
+          <div class="rv">+340%</div>
+          <div class="rl">ROI Promedio</div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-bar">
+            <span class="dash-bar-title">Performance Dashboard — Q4 2025</span>
+            <span class="dash-live">LIVE</span>
+          </div>
+          <div class="dash-body">
+            <div class="kpi-pair">
+              <div class="kpi-tile">
+                <div class="kt-lbl">Revenue generado</div>
+                <div class="kt-val">$4.8M</div>
+                <div class="kt-delta">▲ +127%</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kt-lbl">Leads calificados</div>
+                <div class="kt-val">12,483</div>
+                <div class="kt-delta">▲ +89%</div>
+              </div>
+            </div>
+            <div class="chart-block">
+              <div class="chart-hd">
+                <span>Crecimiento mensual</span>
+                <span class="period">Ene – Dic 2025</span>
+              </div>
+              <div class="bars-wrap">
+                <div class="bc"><div class="bc-fill" style="height:45%;animation-delay:.08s"></div></div>
+                <div class="bc"><div class="bc-fill" style="height:54%;animation-delay:.14s"></div></div>
+                <div class="bc"><div class="bc-fill" style="height:49%;animation-delay:.20s"></div></div>
+                <div class="bc"><div class="bc-fill" style="height:63%;animation-delay:.26s"></div></div>
+                <div class="bc"><div class="bc-fill" style="height:57%;animation-delay:.32s"></div></div>
+                <div class="bc"><div class="bc-fill" style="height:76%;animation-delay:.38s"></div></div>
+                <div class="bc"><div class="bc-fill" style="height:71%;animation-delay:.44s"></div></div>
+                <div class="bc"><div class="bc-fill" style="height:86%;animation-delay:.50s"></div></div>
+                <div class="bc"><div class="bc-fill" style="height:81%;animation-delay:.56s"></div></div>
+                <div class="bc"><div class="bc-fill" style="height:92%;animation-delay:.62s"></div></div>
+                <div class="bc"><div class="bc-fill" style="height:89%;animation-delay:.68s"></div></div>
+                <div class="bc"><div class="bc-fill" style="height:100%;animation-delay:.74s"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="mq-item">Performance Marketing</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Growth Hacking</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Brand Strategy</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Paid Media</span><span class="mq-sep">✦</span>
+    <span class="mq-item">SEO &amp; Contenido</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Email Marketing</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Data &amp; Analytics</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Performance Marketing</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Growth Hacking</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Brand Strategy</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Paid Media</span><span class="mq-sep">✦</span>
+    <span class="mq-item">SEO &amp; Contenido</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Email Marketing</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Data &amp; Analytics</span><span class="mq-sep">✦</span>
+  </div>
+</div>
+
+<!-- ── STATS ── -->
+<section class="stats-section" id="stats">
+  <div class="container">
+    <div class="stats-head reveal in">
+      <div>
+        <div class="label" style="margin-bottom:20px">Números reales</div>
+        <h2>Métricas que<br>importan</h2>
+      </div>
+      <p>Cada número aquí es verificable. Así es como medimos nuestro éxito — a través del tuyo.</p>
+    </div>
+    <div class="stats-row">
+      <div class="stat-col reveal in" style="transition-delay: 0ms;">
+        <span class="stat-num" data-count="180" data-prefix="$" data-suffix="M+" data-done="1">$180M+</span>
+        <p class="stat-desc">En revenue generado para clientes en los últimos 3 años</p>
+      </div>
+      <div class="stat-col reveal in" style="transition-delay: 80ms;">
+        <span class="stat-num stat-gold" data-count="340" data-suffix="%" data-done="1">340%</span>
+        <p class="stat-desc">ROI promedio alcanzado por nuestros clientes en el primer año</p>
+      </div>
+      <div class="stat-col reveal in" style="transition-delay: 160ms;">
+        <span class="stat-num" data-count="220" data-suffix="+" data-done="1">220+</span>
+        <p class="stat-desc">Marcas globales que confían en APEX para su crecimiento</p>
+      </div>
+      <div class="stat-col reveal in" style="transition-delay: 240ms;">
+        <span class="stat-num stat-gold" data-count="97" data-suffix="%" data-done="1">97%</span>
+        <p class="stat-desc">Tasa de retención. Los clientes que llegan, se quedan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section class="services-section" id="servicios">
+  <div class="container">
+    <div class="sec-hed reveal in">
+      <div>
+        <div class="label">Lo que hacemos</div>
+        <h2>Servicios diseñados<br>para escalar</h2>
+      </div>
+      <p>No ofrecemos soluciones genéricas. Cada estrategia está construida desde cero para tu negocio y tus objetivos reales.</p>
+    </div>
+    <ul class="svc-list reveal in">
+      <li class="svc-row reveal in" style="transition-delay: 0ms;">
+        <span class="svc-num">01</span>
+        <span class="svc-name">Performance Marketing</span>
+        <p class="svc-desc">Campañas de Google, Meta, TikTok y programmatic optimizadas por datos. Cada peso invertido tiene un retorno medible.</p>
+        <div class="svc-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+      </li>
+      <li class="svc-row reveal in" style="transition-delay: 80ms;">
+        <span class="svc-num">02</span>
+        <span class="svc-name">SEO &amp; Contenido</span>
+        <p class="svc-desc">Posicionamiento orgánico duradero. Estrategias de contenido que convierten tráfico en revenue real y sostenible.</p>
+        <div class="svc-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+      </li>
+      <li class="svc-row reveal in" style="transition-delay: 160ms;">
+        <span class="svc-num">03</span>
+        <span class="svc-name">Growth Strategy</span>
+        <p class="svc-desc">Análisis profundo de tu embudo, identificación de cuellos de botella y planes de crecimiento 90/180/360 días.</p>
+        <div class="svc-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+      </li>
+      <li class="svc-row reveal in" style="transition-delay: 240ms;">
+        <span class="svc-num">04</span>
+        <span class="svc-name">Email &amp; CRM</span>
+        <p class="svc-desc">Flujos de automatización, nurturing y retención que generan hasta 3x más valor del cliente a lo largo del tiempo.</p>
+        <div class="svc-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+      </li>
+      <li class="svc-row reveal in" style="transition-delay: 320ms;">
+        <span class="svc-num">05</span>
+        <span class="svc-name">Branding &amp; Creatividad</span>
+        <p class="svc-desc">Identidad visual y narrativa de marca que conecta emocionalmente y diferencia a tu empresa de la competencia.</p>
+        <div class="svc-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+      </li>
+      <li class="svc-row reveal in" style="transition-delay: 400ms;">
+        <span class="svc-num">06</span>
+        <span class="svc-name">Data &amp; Analytics</span>
+        <p class="svc-desc">Dashboards en tiempo real, atribución multi-touch y decisiones basadas en datos, no en intuición.</p>
+        <div class="svc-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── CASE STUDIES ── -->
+<section class="cases-section" id="resultados">
+  <div class="container">
+    <div class="sec-hed reveal in">
+      <div>
+        <div class="label">Casos de éxito</div>
+        <h2>Resultados que<br>cambiaron negocios</h2>
+      </div>
+      <p>Historias reales de marcas que apostaron por APEX y transformaron su trayectoria de manera radical.</p>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card featured reveal in" style="transition-delay: 0ms;">
+        <div class="case-visual">
+          <div class="case-bg-word">NOVA</div>
+          <div class="case-chip">Caso destacado</div>
+        </div>
+        <div class="case-body">
+          <div class="case-industry">E-Commerce / Retail</div>
+          <h3 class="case-title">De $800K a $6.2M en ventas anuales en 14 meses</h3>
+          <p class="case-text">Nova Fashion llegó a nosotros con un e-commerce que no convertía. Rediseñamos toda la estrategia de paid media, optimizamos su funnel y creamos un programa de retención que cambió completamente su CAC y LTV.</p>
+          <div class="case-metrics">
+            <div class="cm">
+              <div class="cm-val">+675%</div>
+              <div class="cm-lbl">Revenue total</div>
+            </div>
+            <div class="cm">
+              <div class="cm-val">4.8x</div>
+              <div class="cm-lbl">ROAS promedio</div>
+            </div>
+            <div class="cm">
+              <div class="cm-val">−42%</div>
+              <div class="cm-lbl">Costo adquisición</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="case-card reveal in" style="transition-delay: 80ms;">
+        <div class="case-visual">
+          <div class="case-bg-word">FLUX</div>
+          <div class="case-chip">SaaS</div>
+        </div>
+        <div class="case-body">
+          <div class="case-industry">SaaS / B2B Tech</div>
+          <h3 class="case-title">10,000 usuarios pagos en 8 meses</h3>
+          <p class="case-text">Estrategia de contenido + LinkedIn Ads + cold outbound. De 200 a 10K usuarios de pago.</p>
+          <div class="case-metrics">
+            <div class="cm">
+              <div class="cm-val">+4,900%</div>
+              <div class="cm-lbl">Usuarios pagos</div>
+            </div>
+            <div class="cm">
+              <div class="cm-val">$2.1M</div>
+              <div class="cm-lbl">ARR generado</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="case-card reveal in" style="transition-delay: 160ms;">
+        <div class="case-visual">
+          <div class="case-bg-word">VERD</div>
+          <div class="case-chip">CPG</div>
+        </div>
+        <div class="case-body">
+          <div class="case-industry">Consumer Goods / Health</div>
+          <h3 class="case-title">Lanzamiento que generó $1.2M en 30 días</h3>
+          <p class="case-text">Estrategia de lanzamiento omnichannel con influencers, paid y PR coordinado al milímetro.</p>
+          <div class="case-metrics">
+            <div class="cm">
+              <div class="cm-val">$1.2M</div>
+              <div class="cm-lbl">Revenue primer mes</div>
+            </div>
+            <div class="cm">
+              <div class="cm-val">380K</div>
+              <div class="cm-lbl">Seguidores nuevos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section class="process-section" id="proceso">
+  <div class="container">
+    <div class="sec-hed reveal in">
+      <div>
+        <div class="label">Cómo trabajamos</div>
+        <h2>Un proceso probado<br>en 220+ proyectos</h2>
+      </div>
+      <p>Sin sorpresas, sin ambigüedades. Sabes exactamente qué esperar en cada etapa del camino.</p>
+    </div>
+    <div class="process-track">
+      <div class="proc-step reveal in" style="transition-delay: 0ms;">
+        <div class="proc-node"><span>01</span></div>
+        <h3>Diagnóstico</h3>
+        <p>Auditamos tu situación actual — mercado, competencia, métricas y oportunidades no exploradas.</p>
+      </div>
+      <div class="proc-step reveal in" style="transition-delay: 80ms;">
+        <div class="proc-node"><span>02</span></div>
+        <h3>Estrategia</h3>
+        <p>Diseñamos un plan a medida con KPIs claros, plazos reales y presupuesto optimizado al máximo.</p>
+      </div>
+      <div class="proc-step reveal in" style="transition-delay: 160ms;">
+        <div class="proc-node"><span>03</span></div>
+        <h3>Ejecución</h3>
+        <p>Implementación rápida y precisa. Nuestro equipo de 40+ especialistas entra en acción el día 1.</p>
+      </div>
+      <div class="proc-step reveal in" style="transition-delay: 240ms;">
+        <div class="proc-node"><span>04</span></div>
+        <h3>Escala</h3>
+        <p>Identificamos lo que funciona, duplicamos la inversión en esos canales y escalamos sin perder eficiencia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials-section" id="testimonios">
+  <div class="container">
+    <div class="sec-hed reveal in">
+      <div>
+        <div class="label">Testimonios</div>
+        <h2>Lo que dicen<br>nuestros clientes</h2>
+      </div>
+      <p>No pedimos que nos crean a nosotros — escuchen a quienes lo vivieron de primera mano.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal in" style="transition-delay: 0ms;">
+        <div class="testi-mark">"</div>
+        <p class="testi-text">APEX no es una agencia más — son socios de negocio que entienden que su éxito está directamente ligado al nuestro. En 12 meses triplicamos nuestro revenue.</p>
+        <div class="testi-divider"></div>
+        <div class="testi-name">Martina Rodríguez</div>
+        <div class="testi-role">CEO, Nova Fashion</div>
+      </div>
+      <div class="testi-card reveal in" style="transition-delay: 80ms;">
+        <div class="testi-mark">"</div>
+        <p class="testi-text">Habíamos pasado por 3 agencias antes de APEX. La diferencia es que aquí cada decisión está respaldada por datos. No hay bullshit, solo resultados.</p>
+        <div class="testi-divider"></div>
+        <div class="testi-name">Diego Sarmiento</div>
+        <div class="testi-role">CMO, FluxSaaS</div>
+      </div>
+      <div class="testi-card reveal in" style="transition-delay: 160ms;">
+        <div class="testi-mark">"</div>
+        <p class="testi-text">El lanzamiento de Verdure superó todas nuestras proyecciones. APEX coordinó 8 canales simultáneos sin perder coherencia de marca. Brillante ejecución.</p>
+        <div class="testi-divider"></div>
+        <div class="testi-name">Claudia Pereyra</div>
+        <div class="testi-role">Founder, Verdure Health</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CLIENTS ── -->
+<section class="clients-section" id="clientes">
+  <div class="container">
+    <div class="sec-hed reveal in">
+      <div>
+        <div class="label">Clientes</div>
+        <h2>Marcas que confían<br>en APEX</h2>
+      </div>
+      <p>Desde startups en crecimiento hasta corporaciones globales, todos buscan lo mismo: resultados verificables.</p>
+    </div>
+    <div class="clients-grid reveal in">
+      <div class="client-cell reveal in" style="transition-delay: 0ms;"><span>Northstar</span></div>
+      <div class="client-cell reveal in" style="transition-delay: 80ms;"><span>Meridian</span></div>
+      <div class="client-cell reveal in" style="transition-delay: 160ms;"><span>Solara</span></div>
+      <div class="client-cell reveal in" style="transition-delay: 240ms;"><span>Vantage</span></div>
+      <div class="client-cell reveal in" style="transition-delay: 320ms;"><span>Lumex</span></div>
+      <div class="client-cell reveal in" style="transition-delay: 400ms;"><span>Praxis</span></div>
+      <div class="client-cell reveal in" style="transition-delay: 480ms;"><span>Orion</span></div>
+      <div class="client-cell reveal in" style="transition-delay: 560ms;"><span>Crestview</span></div>
+      <div class="client-cell reveal in" style="transition-delay: 640ms;"><span>Zephyr</span></div>
+      <div class="client-cell reveal in" style="transition-delay: 720ms;"><span>Kinetic</span></div>
+      <div class="client-cell reveal in" style="transition-delay: 800ms;"><span>Stellar</span></div>
+      <div class="client-cell reveal in" style="transition-delay: 880ms;"><span>Aura</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section" id="contacto">
+  <div class="container">
+    <div class="cta-wrap reveal in">
+      <div class="cta-bg-word">CRECER</div>
+      <div class="cta-glow"></div>
+      <div class="label">¿Listo para crecer?</div>
+      <h2>Tu próximo nivel<br><em>empieza aquí</em></h2>
+      <p>Agendá una sesión de estrategia gratuita de 30 minutos. Sin compromisos, con claridad total sobre qué hacer y por dónde empezar.</p>
+      <div class="cta-btns">
+        <a href="mailto:hola@apexmarketing.com" class="btn-primary">
+          <span>Agendar llamada gratuita</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+        <a href="mailto:hola@apexmarketing.com" class="btn-outline">hola@apexmarketing.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#" class="logo">APEX<em>.</em></a>
+        <p>La agencia de marketing que se obsesiona con tus resultados tanto como tú.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Servicios</h5>
+        <ul>
+          <li><a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#">Performance Marketing</a></li>
+          <li><a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#">SEO &amp; Contenido</a></li>
+          <li><a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#">Growth Strategy</a></li>
+          <li><a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#">Email &amp; CRM</a></li>
+          <li><a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#">Branding</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Empresa</h5>
+        <ul>
+          <li><a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#">Sobre APEX</a></li>
+          <li><a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#">Casos de éxito</a></li>
+          <li><a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#">Blog</a></li>
+          <li><a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#">Carreras</a></li>
+          <li><a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#">Prensa</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Contacto</h5>
+        <ul>
+          <li><a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#">hola@apexmarketing.com</a></li>
+          <li><a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#">+54 11 4567-8900</a></li>
+          <li><a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#">Buenos Aires, Argentina</a></li>
+          <li><a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#">Madrid, España</a></li>
+          <li><a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#">Miami, USA</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2025 APEX Marketing. Todos los derechos reservados.</p>
+      <div class="socials">
+        <a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#" class="soc" aria-label="LinkedIn">in</a>
+        <a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#" class="soc" aria-label="Instagram">ig</a>
+        <a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#" class="soc" aria-label="Twitter">x</a>
+        <a href="file:///Users/jonathanlifschitz/apex-agency-landing.html#" class="soc" aria-label="YouTube">yt</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Custom cursor
+  const cur = document.getElementById('cur');
+  const ring = document.getElementById('cur-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function tick() {
+    rx += (mx - rx) * 0.13;
+    ry += (my - ry) * 0.13;
+    cur.style.cssText  = `left:${mx}px;top:${my}px`;
+    ring.style.cssText = `left:${rx}px;top:${ry}px`;
+    requestAnimationFrame(tick);
+  })();
+  document.querySelectorAll('a,button,.svc-row,.client-cell,.testi-card,.case-card').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+  });
+
+  // ── Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 50), { passive: true });
+
+  // ── Reveal on scroll
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1 });
+
+  // Stagger grids
+  document.querySelectorAll('.stats-row,.svc-list,.cases-grid,.process-track,.testi-grid,.clients-grid').forEach(g => {
+    Array.from(g.children).forEach((c, i) => {
+      c.classList.add('reveal');
+      c.style.transitionDelay = `${i * 80}ms`;
+      ro.observe(c);
+    });
+  });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  // ── Number counter
+  const co = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting || e.target.dataset.done) return;
+      e.target.dataset.done = '1';
+      const el = e.target;
+      const target = +el.dataset.count;
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      let t0 = null;
+      const dur = 1800;
+      (function step(ts) {
+        if (!t0) t0 = ts;
+        const p = Math.min((ts - t0) / dur, 1);
+        const ease = 1 - Math.pow(1 - p, 4);
+        el.textContent = prefix + Math.round(ease * target) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      })(performance.now());
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+</script>
+
+
+
+</body></html>
